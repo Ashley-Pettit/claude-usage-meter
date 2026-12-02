@@ -1,0 +1,16 @@
+{
+  "name": "claude-usage-meter",
+  "owner": {
+    "name": "Ashley Pettit"
+  },
+  "plugins": [
+    {
+      "name": "claude-usage-meter",
+      "source": "./",
+      "description": "Plan limits and rough AUD cost per prompt for Claude Code"
+    }
+  ],
+  "metadata": {
+    "description": "Claude Code usage: plan limits, weekly pace and rough cost per prompt"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "claude-usage-meter",
+  "version": "0.1.0",
+  "description": "Usage meter for Claude Code: plan limits, weekly pace, and a rough cost per prompt and per day in your currency",
+  "license": "MIT",
+  "keywords": [
+    "usage",
+    "limits",
+    "cost",
+    "aud",
+    "status"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "audPerUsd": {
+      "type": "number",
+      "title": "AUD per US dollar",
+      "description": "Exchange rate for the rough AUD cost. Set by you; the mod makes no network calls.",
+      "default": 1.53
+    }
+  },
+  "author": {
+    "name": "Ashley Pettit"
+  }
+}
