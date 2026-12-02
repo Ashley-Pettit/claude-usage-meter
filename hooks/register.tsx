@@ -8,15 +8,15 @@ import { addToDay, aud, cardSvg, dayKey, estimateUsd, lastDays, paceText, prompt
 // rough AUD cost per prompt and per day. It reads only Claude Code's own usage
 // figures; it reads no prompts or files and makes no network calls.
 
-const limitsAtom = atom({ plugin: 'claude-usage-meter', key: 'limits' } as const, [] as Limit[])
-const nowAtom = atom({ plugin: 'claude-usage-meter', key: 'now' } as const, 0)
-const lastPromptAtom = atom({ plugin: 'claude-usage-meter', key: 'lastPrompt' } as const, null as PromptCost | null)
-const costAtSendAtom = atom({ plugin: 'claude-usage-meter', key: 'costAtSend' } as const, null as number | null)
-const lastCostSeenAtom = atom({ plugin: 'claude-usage-meter', key: 'lastCostSeen' } as const, null as number | null)
-const historyAtom = atom({ plugin: 'claude-usage-meter', key: 'history' } as const, {} as Record<string, DayUse>)
-const recentAtom = atom({ plugin: 'claude-usage-meter', key: 'recent' } as const, [] as PromptCost[])
+const limitsAtom = atom({ plugin: 'usage-meter', key: 'limits' } as const, [] as Limit[])
+const nowAtom = atom({ plugin: 'usage-meter', key: 'now' } as const, 0)
+const lastPromptAtom = atom({ plugin: 'usage-meter', key: 'lastPrompt' } as const, null as PromptCost | null)
+const costAtSendAtom = atom({ plugin: 'usage-meter', key: 'costAtSend' } as const, null as number | null)
+const lastCostSeenAtom = atom({ plugin: 'usage-meter', key: 'lastCostSeen' } as const, null as number | null)
+const historyAtom = atom({ plugin: 'usage-meter', key: 'history' } as const, {} as Record<string, DayUse>)
+const recentAtom = atom({ plugin: 'usage-meter', key: 'recent' } as const, [] as PromptCost[])
 
-const PANE = 'claude-usage-meter'
+const PANE = 'usage-meter'
 const HISTORY_KEY = 'usageByDay'
 const RECENT_KEY = 'recentPrompts'
 

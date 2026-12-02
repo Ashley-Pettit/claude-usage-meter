@@ -1,11 +1,11 @@
 {
-  "name": "claude-usage-meter",
+  "name": "usage-meter",
   "owner": {
     "name": "Ashley Pettit"
   },
   "plugins": [
     {
-      "name": "claude-usage-meter",
+      "name": "usage-meter",
       "source": "./",
       "description": "Plan limits and rough AUD cost per prompt for Claude Code"
     }

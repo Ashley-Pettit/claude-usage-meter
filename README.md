@@ -1,4 +1,4 @@
-# Claude Usage Meter
+# Usage Meter for Claude Code
 
 A Claude Code mod that shows, above where you type:
 
@@ -10,14 +10,24 @@ A Claude Code mod that shows, above where you type:
 
 ## About the cost
 
-The cost is a rough guide, not a bill. It's Claude Code's own estimate where it gives one, otherwise worked out from each response's token counts at the published Claude API list prices. Your plan or agreement may price differently. It's shown in AUD at a rate you set (default A$1.53 per US$) in `/config` under **claude-usage-meter → AUD per US dollar**.
+The cost is a rough guide, not a bill. It's Claude Code's own estimate where it gives one, otherwise worked out from each response's token counts at the published Claude API list prices. Your plan or agreement may price differently. It's shown in AUD at a rate you set (default A$1.53 per US$) in `/config` under **usage-meter → AUD per US dollar**.
 
 The mod makes no network calls. Usage is counted on your own computer and kept for 90 days.
 
 ## Install
 
-1. Clone this repo.
-2. In Claude Code, run `/plugin marketplace add <path to>/claude-usage-meter`, then `/plugin install claude-usage-meter@claude-usage-meter`.
+In Claude Code (terminal, or the Code tab in Claude Desktop), run:
+
+```
+/plugin marketplace add Ashley-Pettit/claude-usage-meter
+/plugin install usage-meter@usage-meter
+```
+
+Then restart Claude Code. To update later, run `/plugin marketplace update usage-meter`.
+
+## More mods
+
+- [villager-hp](https://github.com/Ashley-Pettit/villager-hp): your usage limits as an animated villager health card
 
 ## Licence
 

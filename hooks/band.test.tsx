@@ -11,7 +11,7 @@ const statusRow = (on: On) =>
 
 test('desktop: one card image above the prompt, with what was there kept', async ($, on) => {
   statusRow(on)
-  const ui = await $.ui.mount({ plugin: 'claude-usage-meter', surface: 'desktop', component: 'AbovePrompt', props: BAND })
+  const ui = await $.ui.mount({ plugin: 'usage-meter', surface: 'desktop', component: 'AbovePrompt', props: BAND })
   expect(String((await ui.find({ type: 'Svg' }))?.props.alt)).toMatch(/Claude usage/)
   expect(await ui.find({ type: 'Button' })).toBeUndefined()
   expect(await ui.find({ text: 'status row' })).toBeDefined()
@@ -19,7 +19,7 @@ test('desktop: one card image above the prompt, with what was there kept', async
 
 test('terminal: text rows, no image', async ($, on) => {
   statusRow(on)
-  const ui = await $.ui.mount({ plugin: 'claude-usage-meter', surface: 'terminal', component: 'AbovePrompt', props: BAND })
+  const ui = await $.ui.mount({ plugin: 'usage-meter', surface: 'terminal', component: 'AbovePrompt', props: BAND })
   expect(await ui.find({ type: 'Svg' })).toBeUndefined()
   expect(await ui.find({ type: 'Text', text: /Last prompt/ })).toBeDefined()
 })

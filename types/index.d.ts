@@ -10,7 +10,7 @@ export type DayUse = { usd: number; prompts: number }
 
 declare module 'claude-code' {
   interface PluginState {
-    'claude-usage-meter': {
+    'usage-meter': {
       // The plan's usage windows from the last response.
       limits: Limit[]
       // The clock, ticked each minute so reset countdowns move.
