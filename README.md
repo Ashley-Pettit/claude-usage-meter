@@ -22,3 +22,13 @@ The mod makes no network calls. Usage is counted on your own computer and kept f
 ## Licence
 
 MIT
+
+## Moving to its own repo
+
+This branch lives in villager-hp for now because the claude-usage-meter repo doesn't exist yet. To move it:
+
+1. On GitHub, create an empty public repo called `claude-usage-meter` (no README).
+2. Push this branch to it as `main`:
+   `git push https://github.com/Ashley-Pettit/claude-usage-meter claude-usage-meter:main`
+3. Delete the `claude-usage-meter` branch from villager-hp.
+4. Submit the new repo to Anthropic's plugin directory.
