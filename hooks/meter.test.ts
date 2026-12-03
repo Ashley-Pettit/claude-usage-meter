@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { addToDay, aud, cardSvg, estimateUsd, lastDays, promptUsd, resetsIn, sumDays, weeklyPace, windows } from './meter'
+import { addToDay, aud, cardSvg, estimateUsd, lastDays, paceText, promptUsd, resetsIn, sumDays, weeklyPace, windows } from './meter'
 
 const NOW = Date.parse('2026-11-25T02:00:00Z')
 const DAY = 864e5
@@ -16,9 +16,17 @@ test('windows: in a fixed order, with percent used and when each resets', () => 
   expect(resetsIn(undefined, NOW)).toBe('')
 })
 
-test('pace: on track, ahead, within limit, and too early to tell', () => {
+test('pace: lasts, only just lasts, runs out early, used up, and too early to tell', () => {
   expect(weeklyPace([week(43, 4)], NOW)?.status).toBe('track')
-  expect(weeklyPace([week(70, 4)], NOW)?.status).toBe('over')
+  // 70% in 3 days: the last 30% goes in about 31 hours, 2.7 days before the reset.
+  const over = weeklyPace([week(70, 4)], NOW)
+  expect(over?.status).toBe('over')
+  expect(over?.runsOut).toMatch(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) \d+(:30)?(am|pm)$/)
+  expect(over?.early).toBe('3 days')
+  expect(paceText(over)).toMatch(/runs out .+, 3 days before the reset/)
+  // Nearly gone: hours, not a day.
+  expect(weeklyPace([week(90, 4)], NOW)?.runsOut).toBe('in 8h')
+  expect(weeklyPace([week(100, 6.8)], NOW)?.status).toBe('out')
   expect(weeklyPace([week(20, 4)], NOW)?.status).toBe('spare')
   expect(weeklyPace([week(5, 6.8)], NOW)).toBeNull()
   expect(weeklyPace([], NOW)).toBeNull()
@@ -44,12 +52,17 @@ test('history: days add up and older than 90 days are dropped', () => {
 test('card: plain, no branding, light and dark, limits or a note when there are none', () => {
   const svg = cardSvg({ windows: windows([week(42, 4)], NOW), pace: weeklyPace([week(42, 4)], NOW), lastPrompt: 'A$0.13', today: 'A$1.20' })
   expect(svg).toMatch(/Weekly limit/)
-  expect(svg).toMatch(/42% used/)
-  expect(svg).toMatch(/LAST PROMPT/)
+  expect(svg).toMatch(/42%<tspan[^>]*> used/)
+  expect(svg).toMatch(/Last prompt/)
   expect(svg).toMatch(/A\$0\.13/)
   expect(svg).toMatch(/prefers-color-scheme: dark/)
+  expect(svg).toMatch(/Just lasts the week/)
+  expect(svg).not.toMatch(/<animate/)
   expect(svg).not.toMatch(/villager|HP|Logan/i)
   const none = cardSvg({ windows: [], pace: null, lastPrompt: null, today: 'A$0.00' })
   expect(none).toMatch(/No plan limits reported/)
   expect(none).not.toMatch(/Weekly pace/)
+  // A spend limit alone has no weekly pace to show.
+  const spend = cardSvg({ windows: windows([{ kind: 'spend_limit', percentUsed: 30 }], NOW), pace: null, lastPrompt: null, today: 'A$0.00' })
+  expect(spend).not.toMatch(/Weekly pace/)
 })

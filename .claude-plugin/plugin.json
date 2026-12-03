@@ -1,6 +1,6 @@
 {
   "name": "usage-meter",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Usage meter for Claude Code: plan limits, weekly pace, and a rough cost per prompt and per day in your currency",
   "license": "MIT",
   "homepage": "https://github.com/Ashley-Pettit/claude-usage-meter",
